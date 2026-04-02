@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GeneralSans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+    /* Dark-only app */
+    --background: 0.1 0.012 240;
+    --foreground: 0.96 0.006 240;
+    --card: 0.16 0.022 235;
+    --card-foreground: 0.96 0.006 240;
+    --popover: 0.16 0.022 235;
+    --popover-foreground: 0.96 0.006 240;
+    --primary: 0.63 0.23 300;
+    --primary-foreground: 0.98 0.005 300;
+    --secondary: 0.19 0.024 235;
+    --secondary-foreground: 0.96 0.006 240;
+    --muted: 0.16 0.022 235;
+    --muted-foreground: 0.55 0.02 240;
+    --accent: 0.63 0.23 300;
+    --accent-foreground: 0.98 0.005 300;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.22 0.018 235;
+    --input: 0.2 0.02 235;
+    --ring: 0.63 0.23 300;
+
+    /* Brand tokens */
+    --brand-purple: 0.63 0.23 300;
+    --brand-purple-hover: 0.57 0.21 300;
+    --brand-bg: 0.1 0.012 240;
+    --brand-bg-end: 0.13 0.018 235;
+    --brand-panel: 0.16 0.022 235;
+    --brand-panel-alt: 0.19 0.024 235;
+    --brand-text: 0.96 0.006 240;
+    --brand-text-muted: 0.72 0.018 240;
+    --brand-text-subtle: 0.55 0.02 240;
+    --brand-btn-text: 0.98 0.005 300;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.16 0.022 235;
+    --sidebar-foreground: 0.96 0.006 240;
+    --sidebar-primary: 0.63 0.23 300;
+    --sidebar-primary-foreground: 0.98 0.005 300;
+    --sidebar-accent: 0.19 0.024 235;
+    --sidebar-accent-foreground: 0.96 0.006 240;
+    --sidebar-border: 0.22 0.018 235;
+    --sidebar-ring: 0.63 0.23 300;
+  }
+
+  .dark {
+    --background: 0.1 0.012 240;
+    --foreground: 0.96 0.006 240;
+    --card: 0.16 0.022 235;
+    --card-foreground: 0.96 0.006 240;
+    --popover: 0.16 0.022 235;
+    --popover-foreground: 0.96 0.006 240;
+    --primary: 0.63 0.23 300;
+    --primary-foreground: 0.98 0.005 300;
+    --secondary: 0.19 0.024 235;
+    --secondary-foreground: 0.96 0.006 240;
+    --muted: 0.16 0.022 235;
+    --muted-foreground: 0.55 0.02 240;
+    --accent: 0.63 0.23 300;
+    --accent-foreground: 0.98 0.005 300;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.205 0 0;
+    --border: 0.22 0.018 235;
+    --input: 0.2 0.02 235;
+    --ring: 0.63 0.23 300;
+    --chart-1: 0.488 0.243 264.376;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.769 0.188 70.08;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+    --sidebar: 0.16 0.022 235;
+    --sidebar-foreground: 0.96 0.006 240;
+    --sidebar-primary: 0.63 0.23 300;
+    --sidebar-primary-foreground: 0.98 0.005 300;
+    --sidebar-accent: 0.19 0.024 235;
+    --sidebar-accent-foreground: 0.96 0.006 240;
+    --sidebar-border: 0.22 0.018 235;
+    --sidebar-ring: 0.63 0.23 300;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "GeneralSans", system-ui, sans-serif;
+    background: oklch(0.1 0.012 240);
+  }
+}
+
+@layer utilities {
+  /* Hero animated background */
+  .hero-bg {
+    background: radial-gradient(
+        ellipse 80% 60% at 50% -20%,
+        oklch(0.63 0.23 300 / 0.12) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 50% 40% at 80% 80%,
+        oklch(0.63 0.23 300 / 0.07) 0%,
+        transparent 60%
+      ),
+      linear-gradient(
+        175deg,
+        oklch(0.1 0.012 240) 0%,
+        oklch(0.13 0.018 235) 100%
+      );
+  }
+
+  .grid-overlay {
+    background-image: linear-gradient(
+        oklch(0.63 0.23 300 / 0.04) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, oklch(0.63 0.23 300 / 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .purple-glow {
+    box-shadow: 0 0 30px oklch(0.63 0.23 300 / 0.25), 0 0 60px
+      oklch(0.63 0.23 300 / 0.1);
+  }
+
+  .purple-text-glow {
+    text-shadow: 0 0 40px oklch(0.63 0.23 300 / 0.6);
+  }
+
+  .card-panel {
+    background: oklch(0.16 0.022 235 / 0.8);
+    border: 1px solid oklch(0.63 0.23 300 / 0.12);
+    backdrop-filter: blur(4px);
+  }
+
+  .card-panel:hover {
+    border-color: oklch(0.63 0.23 300 / 0.35);
+    background: oklch(0.19 0.024 235 / 0.9);
+  }
+
+  /* Animated glowing nodes */
+  @keyframes pulse-node {
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.3);
+    }
+  }
+
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  .node-pulse {
+    animation: pulse-node 3s ease-in-out infinite;
+  }
+
+  .float-anim {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+
+  .header-scrolled {
+    background: oklch(0.1 0.012 240 / 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid oklch(0.63 0.23 300 / 0.12);
+  }
+}
